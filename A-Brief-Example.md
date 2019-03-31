@@ -1,0 +1,139 @@
+__Note__: This example is fully implemented in `BruteLoop/examples/example.py`. See that file for more information on basic implementation.
+
+We can break down implementation of the library into a brief seven steps:
+
+1. Analyze the authentication mechanism
+2. Craft a Python callable that can authenticate and verify if credentials are vulnerable
+3. Import BruteLoops
+4. Create, configure, and validate a `BruteLoops.config.Config` object
+5. Validate the configuration
+6. Create and configure a `BruteLoops.brute.Horizontal` object
+7. Launch the attack from the `Horizontal` object
+
+For this example, I'll skip step one by emulating a fake authentication portal by crafting a simple Python function that returns the appropriate output when valid credentials are provided.
+
+## Craft a Python Callable
+
+Below is a basic callback that doesn't actually hit an upstream service, i.e. it just returns the proper structure should a valid username and password be received. The expected output from the callback should be a list or tuple as follows: `(<authentication_outcome>,<username>,<password>)`, where `<authentication_outcome>` is an integer value of 1 or 0 determining if authentication is successful (1=`True`).
+
+### Outcome of Successful Authentication
+
+Below is an example of successful authentication.
+
+```python3
+# Output Structure
+
+username = 'administrator'
+password = 'P@ssw0rd'
+fake(username,password) # return value (1,'administrator','P@ssw0rd',)
+```
+
+### Authentication Callback
+
+Here is the authentication callback itself.
+
+```python3
+def fake(username, password):
+    'Fake authentication function to serve as a basic example'
+
+    # Check the username and password
+    if username == 'administrator' and password == 'P@ssw0rd':
+        # Valid credentials
+        return (1,username,password,)
+    else:
+        # Invalid credentials
+        return (0,username,password,)
+```
+
+## Import BruteLoops & create, configure, and validate a Config Object
+
+The block of code below demonstrates the basic configuration, along with logging.
+
+```python3
+from BruteLoops.config import Config
+from BruteLoops.brute import Horizontal
+from BruteLoops.jitter import Jitter
+
+config = Config()
+config.authentication_callback = fake
+
+# ============================
+# AUTHENTICATION CONFIGURATION
+# ============================
+
+config.process_count = 8
+config.max_auth_tries = 3
+#config.stop_on_valid = True
+
+# ====================
+# JITTER CONFIGURATION
+# ====================
+
+config.authentication_jitter = Jitter(min='2s',max='3s')
+config.max_auth_jitter = Jitter(min='10s',max='15s')
+
+# ====================
+# OUTPUT CONFIGURATION
+# ====================
+
+# SQLite database to create/read
+config.db_file = 'testdb.sqlite'
+
+# NOTE: Logging is entirely optional!
+
+# LOGGING LEVELS
+config.log_valid = True
+#config.log_invalid = True
+config.log_general = True
+
+# LOG DESTINATIONS
+config.log_stdout = True
+config.log_file = 'testlog.txt'
+
+# ===============================
+# EXCEPTION HANDLER CONFIGURATION
+# ===============================
+config.exception_handlers={KeyboardInterrupt:handle_keyboard_interrupt}
+
+# ==========================
+# VALIDATE THE CONFIGURATION
+# ==========================
+
+config.validate()
+```
+
+## Create and launch a `Horizontal` object
+
+Now we can launch the attack and observe the output.
+
+```python3
+
+print('Initializing attack') 
+bf = Horizontal(config)
+bf.launch(usernames='usernames.txt',passwords='passwords.txt') # Only input files are currently supported.
+print('Brute force attack finished')
+```
+
+Log records will be recorded to standard out after running the attack.
+
+```
+archangel@deskjet:simple_brutelib~> python3.7 example.py
+Initializing attack
+2019-03-31 17:16:22,407 - brute_logger - GENERAL - Initializing 8 process
+2019-03-31 17:16:22,419 - brute_logger - GENERAL - Beginning attack: 17:16:22 EDT (19/03/31)
+2019-03-31 17:16:24,576 - brute_logger - INVALID - superadmin:password
+2019-03-31 17:16:24,682 - brute_logger - INVALID - admin:password!
+2019-03-31 17:16:24,686 - brute_logger - INVALID - superadmin:P@ssw0rd
+2019-03-31 17:16:24,689 - brute_logger - INVALID - administrator:password!
+2019-03-31 17:16:25,112 - brute_logger - INVALID - superadmin:password!
+2019-03-31 17:16:25,325 - brute_logger - INVALID - admin:password
+2019-03-31 17:16:25,328 - brute_logger - INVALID - administrator:password
+2019-03-31 17:16:25,540 - brute_logger - INVALID - admin:P@ssw0rd
+2019-03-31 17:16:27,008 - brute_logger - VALID - administrator:P@ssw0rd
+2019-03-31 17:16:37,111 - brute_logger - INVALID - admin:password1
+2019-03-31 17:16:37,114 - brute_logger - INVALID - superadmin:password1
+2019-03-31 17:16:37,115 - brute_logger - GENERAL - Attack finished
+2019-03-31 17:16:37,115 - brute_logger - GENERAL - Shutting attack down
+2019-03-31 17:16:37,140 - brute_logger - GENERAL - Closing/joining Processes
+Brute force attack finished
+```
