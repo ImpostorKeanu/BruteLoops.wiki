@@ -1,4 +1,4 @@
-Jitter objects are how sleep times are configured. This document details the general format of the `min` and `max` values, along with supported time units.
+Jitter objects specify how sleep times are configured. This document details the general format of the `min` and `max` values, along with supported time units. The `alert_jitter` and `max_auth_jitter` configuration parameters expect to receive a Jitter object during initialization.
 
 # Arguments
 
