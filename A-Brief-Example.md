@@ -3,30 +3,19 @@ __Note__: This example is fully implemented in `BruteLoop/examples/example.py`. 
 We can break down implementation of the library into a brief seven steps:
 
 1. Analyze the authentication mechanism
-2. Craft a Python callable that can authenticate and verify if credentials are vulnerable
+2. Craft a Python callable that can authenticate and verify if credentials are valid
 3. Import BruteLoops
 4. Create, configure, and validate a `BruteLoops.config.Config` object
-5. Validate the configuration
-6. Create and configure a `BruteLoops.brute.Horizontal` object
-7. Launch the attack from the `Horizontal` object
+5. Create and configure a `BruteLoops.brute.Horizontal` object
+6. Launch the attack from the `Horizontal` object
 
 For this example, I'll skip step one by emulating a fake authentication portal by crafting a simple Python function that returns the appropriate output when valid credentials are provided.
 
 ## Craft a Python Callable
 
-Below is a basic callback that doesn't actually hit an upstream service, i.e. it just returns the proper structure should a valid username and password be received. The expected output from the callback should be a list or tuple as follows: `(<authentication_outcome>,<username>,<password>)`, where `<authentication_outcome>` is an integer value of 1 or 0 determining if authentication is successful (1=`True`).
+Below is a basic callback that doesn't interact with a remote service or binary, but it does verify if a username and password together represent valid credentials. The expected output from the callback should be a list or tuple as follows: `(<authentication_outcome>,<username>,<password>)`, where `<authentication_outcome>` is an integer value of 1 or 0 determining if authentication is successful (1=`True` or valid).
 
 ### Outcome of Successful Authentication
-
-Below is an example of successful authentication.
-
-```python3
-# Output Structure
-
-username = 'administrator'
-password = 'P@ssw0rd'
-fake(username,password) # return value (1,'administrator','P@ssw0rd',)
-```
 
 ### Authentication Callback
 
@@ -43,6 +32,16 @@ def fake(username, password):
     else:
         # Invalid credentials
         return (0,username,password,)
+```
+
+Below is an example of successful authentication.
+
+```python3
+# Output Structure
+
+username = 'administrator'
+password = 'P@ssw0rd'
+fake(username,password) # return value (1,'administrator','P@ssw0rd',)
 ```
 
 ## Import BruteLoops & create, configure, and validate a Config Object
@@ -65,9 +64,9 @@ config.process_count = 8
 config.max_auth_tries = 3
 #config.stop_on_valid = True
 
-# ====================
-# JITTER CONFIGURATION
-# ====================
+# =============================
+# JITTER (TIMING) CONFIGURATION
+# =============================
 
 config.authentication_jitter = Jitter(min='2s',max='3s')
 config.max_auth_jitter = Jitter(min='10s',max='15s')
