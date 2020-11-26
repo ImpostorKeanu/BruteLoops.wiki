@@ -6,7 +6,7 @@ These configurations are applied as instance attributes. See the example files f
 
 - `process_count` - `integer` value - The number of child processes to spawn to support the attack. Each process will be used to make distinct calls to the authentication_callback.
 - `authentication_callback` - `function`, `callable` - A function or objection implementing `__call__` that is expected to received two arguments: `username` and `password`. The callback should return a three-item tuple in the form of: `(outcome, username, password)`, where `outcome` should be an integer value that determines if authentication was successful -- `0` for unsuccessful and `1` for successful.
-- `authentication_jitter`- `Jitter` object - A `Jitter' object that determines how long a child process should sleep after running the `authentication_callback`. See the jitter documentation for information on proper formatting.
+- `authentication_jitter`- `Jitter` object - A `Jitter` object that determines how long a child process should sleep after running the `authentication_callback`. See the jitter documentation for information on proper formatting.
 - `max_auth_jitter` - `Jitter` object - A `Jitter` object that determines how long a period of time should pass before attempting further authentication attempts. Follows the same format as `Jitter`.
 - `max_auth_tries` - Number of simultaneous authentication attempts to perform for a given user before sleeping for a period of time indicated by `Jitter`. Should a standard horizontal brute force attack be desired, set this value to `1`.
 - `stop_on_valid` - Halt brute forcing of additional credentials if valid credentials are recovered.
