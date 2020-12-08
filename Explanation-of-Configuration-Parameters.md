@@ -4,14 +4,16 @@ Configuration objects are consumed by BruteForce objects. Configurations specifi
 
 These configurations are applied as instance attributes. See the example files for more information.
 
-- `process_count` - `integer` value - The number of child processes to spawn to support the attack. Each process will be used to make distinct calls to the authentication_callback.
-- `authentication_callback` - `function`, `callable` - A function or objection implementing `__call__` that is expected to received two arguments: `username` and `password`. The callback should return a three-item tuple in the form of: `(outcome, username, password)`, where `outcome` should be an integer value that determines if authentication was successful -- `0` for unsuccessful and `1` for successful.
-- `authentication_jitter`- `Jitter` object - A `Jitter` object that determines how long a child process should sleep after running the `authentication_callback`. See the jitter documentation for information on proper formatting.
-- `max_auth_jitter` - `Jitter` object - A `Jitter` object that determines how long a period of time should pass before attempting further authentication attempts. Follows the same format as `Jitter`.
-- `max_auth_tries` - Number of simultaneous authentication attempts to perform for a given user before sleeping for a period of time indicated by `Jitter`. Should a standard horizontal brute force attack be desired, set this value to `1`.
-- `stop_on_valid` - Halt brute forcing of additional credentials if valid credentials are recovered.
-- `db_file` - The database file that is created or read by the library.
-- `exception_handlers` - A dictionary of exception handlers, where the class of exception a given handler is expected handle. This is a means of allowing the library consumer to handle unique exceptions or basic conditions, such as when a `KeyboardInterrupt` exception is raised.
+|Parameter|Acceptable Value|Description|
+|--|--|--|
+|process_count|integer|The number of child processes to spawn to support the attack. Each process will be used to make distinct calls to the authentication_callback.
+|authentication_callback|function/callable|A function or object implementing \_\_call\_\_ that is expected to received two arguments: username and password. The callback should return a three-item tuple in the form of: (outcome, username, password), where outcome should be an integer value that determines if authentication was successful -- 0 for unsuccessful and 1 for successful. This is the element that checks the username and password.
+|authentication_jitter|Jitter object|A Jitter object that determines how long a child process should sleep after running the authentication_callback. See the jitter documentation for information on proper formatting. This instructs BruteLoops to sleep for a range of time between each password guess for a given user.
+|max_auth_jitter|Jitter object|A Jitter object that determines how long a period of time should pass before attempting further authentication attempts. Follows the same format as Jitter. This object determines a duration of time that should pass before attempting to guess any more passwords for a user after the authentication threshold has been met (max_auth_tries)
+|max_auth_tries|int|Number of simultaneous authentication attempts to perform for a given user before sleeping for a period of time indicated by Jitter. Should a standard horizontal brute force attack be desired, set this value to 1.
+|stop_on_valid|bool|Halt brute forcing of additional credentials if valid credentials are recovered.
+|db_file|string|The database file that is created or read by the library.
+|exception_handlers|n/a|A dictionary of exception handlers, where the class of exception a given handler is expected handle. This is a means of allowing the library consumer to handle unique exceptions or basic conditions, such as when a KeyboardInterrupt exception is raised.
 
 # Logging Configuration Parameters
 
