@@ -1,3 +1,15 @@
+# Usage Overview
+
+Performing a brute force attack with `example.py` can be broken
+down in to a series of steps:
+
+...given a compatible service to target...
+
+1. Create a database populated with values to brute force
+using `dbmanager.py`
+2. Decide on the proper timing configurations for the attack
+3. Execute the proper brute force module
+
 # Inspecting Brute Force Modules via `example.py`
 
 BruteLoops has an example module baked into the repository
