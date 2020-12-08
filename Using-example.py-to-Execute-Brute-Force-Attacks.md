@@ -144,10 +144,10 @@ Let's break down the timing configurations from the above command:
 |--|--|--|
 |--parallel-guess-count|4|Four parallel guesses will occur at a time|
 |--auth-threshold|2|2 guesses to make for a user before sleeping for a time between threshold jitter min and max|
-|--auth-jitter-min|1s|Minimum duration of time to rest between individual password guesses -- 1 second|
-|--auth-jitter-max|5s|Maximum duration of time to rest between individual password guesses -- 5 seconds|
-|--threshold-jitter-min|10s|Minimum duration of time to rest after authentication threshold has been met (2) -- 10 seconds|
-|--threshold-jitter-max|20s|Maximum duration of time to rest after authentication threshold has been met (2) -- 20 seconds|
+|--auth-jitter-min\[[2]\]|1s|Minimum duration of time to rest between individual password guesses -- 1 second|
+|--auth-jitter-max\[[2]\]|5s|Maximum duration of time to rest between individual password guesses -- 5 seconds|
+|--threshold-jitter-min\[[2]\]|10s|Minimum duration of time to rest after authentication threshold has been met (2) -- 10 seconds|
+|--threshold-jitter-max\[[2]\]|20s|Maximum duration of time to rest after authentication threshold has been met (2) -- 20 seconds|
 |-lf|test.log|Name of the file to receive authentication events with time stamp|
 
 *Output:*
@@ -187,3 +187,5 @@ archangel@deskjet:bruteloops_dev~> ./example.py test.sqlite3 -pgc 4 -at 2 -ajmin
 
 As can be seen from the output above, we have successfully "guessed" the
 username and password value configured in the fake brute force module.
+
+[1]:https://github.com/arch4ngel/BruteLoops/wiki/Jitter-Time-Format-Specification
