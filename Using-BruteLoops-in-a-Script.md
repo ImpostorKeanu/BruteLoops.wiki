@@ -1,23 +1,30 @@
-__Note__: This example is fully implemented in `BruteLoop/examples/example.py`. See that file for more information on basic implementation.
-
 We can break down implementation of the library into a brief seven steps:
 
 1. Analyze the authentication mechanism
 2. Craft a Python callable that can authenticate and verify if credentials are valid
 3. Import BruteLoops
 4. Create, configure, and validate a `BruteLoops.config.Config` object
-5. Create and configure a `BruteLoops.brute.Horizontal` object
-6. Launch the attack from the `Horizontal` object
+5. Create and configure a `BruteLoops.brute.BruteForcer` object
+6. Launch the attack from the `BruteForcer`
 
 For this example, I'll skip step one by emulating a fake authentication portal by crafting a simple Python function that returns the appropriate output when valid credentials are provided.
 
-## Craft a Python Callable
+## Craft a Python Callable (Callback)
 
-Below is a basic callback that doesn't interact with a remote service or binary, but it does verify if a username and password together represent valid credentials. The expected output from the callback should be a list or tuple as follows: `(<authentication_outcome>,<username>,<password>)`, where `<authentication_outcome>` is an integer value of 1 or 0 determining if authentication is successful (1=`True` or valid).
+Below is a basic callback that doesn't interact with a remote
+service or binary, but it does verify if a username and password
+together represent valid credentials. All callbacks must have
+a function signature of the following, though it can be named
+anything you wish.
 
-### Outcome of Successful Authentication
+```python3
+def somefunc(username,password):
+```
 
-### Authentication Callback
+The expected output from the callback should be a list or tuple
+as follows: `(<authentication_outcome>,<username>,<password>)`, where
+`<authentication_outcome>` is an integer value of 1 or 0
+determining if authentication is successful (1=`True` or valid).
 
 Here is the authentication callback itself.
 
@@ -101,7 +108,7 @@ config.exception_handlers={KeyboardInterrupt:handle_keyboard_interrupt}
 config.validate()
 ```
 
-## Create and launch a `Horizontal` object
+## Create and launch a `BruteForce` object
 
 Now we can launch the attack and observe the output.
 
