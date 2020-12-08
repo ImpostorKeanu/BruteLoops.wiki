@@ -89,7 +89,9 @@ Now let's use the `import-values` subcommand to import some values to guess.
 *Command:*
 
 ```
-archangel@deskjet:bruteloops_dev~> ./dbmanager.py test.sqlite3 import-values --usernames admin user1 user2 administrator --passwords password pass1 welcome1 P@ssw0rd
+archangel@deskjet:bruteloops_dev~> ./dbmanager.py test.sqlite3 import-values \
+  --usernames admin user1 user2 administrator \
+  --passwords password pass1 welcome1 P@ssw0rd
 ```
 
 *Output*
