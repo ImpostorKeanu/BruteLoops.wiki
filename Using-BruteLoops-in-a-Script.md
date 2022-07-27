@@ -18,7 +18,9 @@ a function signature of the following, though it can be named
 anything you wish.
 
 ```python3
-def somefunc(username,password):
+def somefunc(username:str, password:str) -> dict:
+    # ...do auth...
+    return dict(outcome=False, username=username, password=password)
 ```
 
 The expected output from the callback should be a list or tuple
@@ -26,29 +28,33 @@ as follows: `(<authentication_outcome>,<username>,<password>)`, where
 `<authentication_outcome>` is an integer value of 1 or 0
 determining if authentication is successful (1=`True` or valid).
 
+The response object should be a dictionary in the form of:
+
+```python
+dict(
+    # Determines if authentication was successful.
+    outcome=False,
+    username=username,
+    password=password
+)
+```
+
 Here is the authentication callback itself.
 
 ```python3
 def fake(username, password):
     'Fake authentication function to serve as a basic example'
 
-    # Check the username and password
+    # Prepare a dictionary for output.
+    out = dict(outcome=False, username=username, password=password)
+
+    # Check the username and password.
     if username == 'administrator' and password == 'P@ssw0rd':
         # Valid credentials
-        return (1,username,password,)
-    else:
-        # Invalid credentials
-        return (0,username,password,)
-```
+        out['outcome'] = True
 
-Below is an example of successful authentication.
-
-```python3
-# Output Structure
-
-username = 'administrator'
-password = 'P@ssw0rd'
-fake(username,password) # return value (1,'administrator','P@ssw0rd',)
+    # Return the dictionary.
+    return out
 ```
 
 ## Import BruteLoops & create, configure, and validate a Config Object
