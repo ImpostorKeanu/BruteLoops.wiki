@@ -2,8 +2,39 @@
 
 - It's a callable object of some kind
 - Used by configuration objects to authenticate a set of credentials
-- Should accept a username and password as arguments: `def my_callback(username,password)`
-- Should return: `(integer_determining_auth_outcome,username,password,)`
+- Should accept a username and password as arguments:
+
+```python
+def my_callback(username:str, password:str) -> dict:
+    # ...guess credentials...
+    return dict(outcome=True, username=username, password=password)
+```
+
+- Should return a `dict`:
+
+```python
+dict(
+    # Integer determining if credentials are valid.
+    # Required
+    outcome=0,
+
+    # String username value.
+    # Required
+    username='username',
+
+    # String password value.
+    # Required
+    password='password',
+
+    # Boolean that determines if the
+    # Optional
+    actionable=True,
+
+    # List of string events to log
+    # Optional
+    events=list()
+)
+```
 
 # Verbosely
 
