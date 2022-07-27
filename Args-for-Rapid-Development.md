@@ -7,9 +7,11 @@ to add BruteLoop's functional arguments for
 password and credential spray attacks to the
 main parser object of your code.
 
-# Sample Code
+# Sample Code (`spraygun.py`)
 
 ```python
+from bruteloops import args
+
 # ==================
 # BRUTE FORCE PARSER
 # ==================
