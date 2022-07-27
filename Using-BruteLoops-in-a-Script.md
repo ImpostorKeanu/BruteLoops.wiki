@@ -1,4 +1,4 @@
-We can break down implementation of the library into a brief seven steps:
+We can break down implementation of the library into a brief six steps:
 
 1. Analyze the authentication mechanism
 2. Craft a Python callable that can authenticate and verify if credentials are valid
