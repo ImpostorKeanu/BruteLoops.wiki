@@ -16,6 +16,10 @@ def my_callback(username:str, password:str) -> dict:
 dict(
     # Integer determining if credentials are valid.
     # Required
+    # 0 indicates bad credentials
+    # 1 indicates valid credentials
+    # -1 indicates authentication failure and that the guess
+    # should be tried again in the future
     outcome=0,
 
     # String username value.
